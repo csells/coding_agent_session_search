@@ -3487,6 +3487,35 @@ pub(crate) fn read_source_bytes(data_dir: &Path, manifest_id: &str) -> Result<Ve
     Ok(content)
 }
 
+/// Restore the exact source bytes after verifying the complete capture. The
+/// destination is created only after verification and must not already exist.
+pub fn restore_source_file(data_dir: &Path, manifest_id: &str, destination: &Path) -> Result<()> {
+    let destination = if destination.is_absolute() {
+        destination.to_path_buf()
+    } else {
+        std::env::current_dir()?.join(destination)
+    };
+    let root = raw_mirror_root(data_dir);
+    let manifest = read_validated_raw_mirror_manifest(&root, manifest_id)?;
+    let parent = destination
+        .parent()
+        .filter(|parent| !parent.as_os_str().is_empty())
+        .unwrap_or(Path::new("."));
+    let mut staged =
+        tempfile::NamedTempFile::new_in(parent).context("create private restore staging file")?;
+    stream_verified_raw_mirror_content(&root, &manifest, |bytes| {
+        staged.write_all(bytes).context("write raw mirror restore")
+    })?;
+    staged
+        .as_file()
+        .sync_all()
+        .context("sync restored source")?;
+    staged
+        .persist_noclobber(&destination)
+        .map_err(|error| error.error)
+        .context("publish restored source without replacing an existing file")?;
+    sync_parent_unconditionally(&destination)
+}
 pub(crate) fn verify_source_capture(
     data_dir: &Path,
     manifest_id: &str,
@@ -4483,6 +4512,44 @@ mod tests {
             assert!(!data_dir.exists());
         }
         assert_eq!(fs::read(&source)?, bytes);
+        Ok(())
+    }
+
+    #[test]
+    fn restore_source_file_verifies_before_publishing_and_never_overwrites() -> Result<()> {
+        let temp = tempfile::tempdir()?;
+        let data_dir = temp.path().join("cass-data");
+        let source_path = temp.path().join("session.jsonl");
+        let source_bytes = b"{\"type\":\"message\"}\r\n{";
+        fs::write(&source_path, source_bytes)?;
+        let record = capture_source_file(RawMirrorCaptureInput {
+            data_dir: &data_dir,
+            provider: "pi",
+            source_id: "local",
+            origin_kind: "local",
+            origin_host: None,
+            source_path: &source_path,
+            db_links: &[],
+        })?;
+        fs::write(&source_path, b"source changed after capture")?;
+
+        let destination = temp.path().join("restored.jsonl");
+        restore_source_file(&data_dir, &record.manifest_id, &destination)?;
+        assert_eq!(fs::read(&destination)?, source_bytes);
+
+        fs::write(&destination, b"existing destination")?;
+        assert!(restore_source_file(&data_dir, &record.manifest_id, &destination).is_err());
+        assert_eq!(fs::read(&destination)?, b"existing destination");
+
+        fs::write(
+            raw_mirror_root(&data_dir).join(&record.blob_relative_path),
+            b"corrupt capture",
+        )?;
+        let corrupt_destination = temp.path().join("corrupt.jsonl");
+        assert!(
+            restore_source_file(&data_dir, &record.manifest_id, &corrupt_destination).is_err()
+        );
+        assert!(!corrupt_destination.exists());
         Ok(())
     }
 

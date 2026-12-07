@@ -47,6 +47,7 @@ waits for active readers before retiring older ones. Opened result files and
 restic captures remain available. The publisher can require a configured
 amount of free space before rebuilding, preserving the existing generation
 when the workspace is too full. It skips that check on unchanged input.
+A staged systemd timer verified a successful unchanged run.
 Staging measured 24 GiB of readback cache and 17 GiB for one index. Size the
 production index volume for the shared cache and three overlapping indexes,
 plus scratch space and growth. Production scheduling and monitor activation
@@ -100,11 +101,43 @@ production host.
 An item audit matched 497,564 Codex projection records across 2,828 threads
 to retained rollout events by ordinal, turn and item ID. User and assistant
 message text matched. Some tool and ancillary fields require additional
-conversion or differ in direct comparisons. The archive continues to keep
-the projection and journal with the native rollout files. A dedicated encrypted
+conversion or differ in direct comparisons. The home-lab projection exporter
+writes a readable transcript and structured JSONL for each Codex conversation
+from the verified database and journal. Every exported projection row matched
+the captured SQLite values in staging. Drive readback verified all 5,656
+exported files. CASS continues to index the native
+rollouts. The native capture policy can now export changed Codex projection
+folders and reuse the prior digest inventory on unchanged input. Production
+scheduling of that policy remains open. The archive retains the
+projection and journal with the native rollout files. A dedicated encrypted
 restic repository on Google Drive holds the verified Mac, BB and Gas City
 baselines and a separate CASS index. A readback verified the captures against
 their manifests. The full-text index is queried in a private CASS workspace and
 each transcript or attachment opened from the archive is checked against its
 capture digest. The production daily schedule remains pending. Staging verified the repeat
 checkpoint and overdue-plan dispatch using Backrest's last-run clock.
+
+## Checkpoint and notification failure handling
+
+A successful backup must read back all changed files in its snapshot and
+match their sizes and digests before advancing the durable checkpoint.
+Native profiles can declare required source directories so a missing root
+fails even if its globs would otherwise match no sessions. The daily Goose
+and BB exporters open private copies of database and journal files. The BB
+daily export compares attachment bytes before skipping unchanged metadata.
+The monitor observes failed capture and verification attempts while the prior
+successful snapshot is still fresh. Explicit SMTP rejection leaves the
+incident retryable. A probe timeout is reported as a failed freshness check.
+
+The index publisher rebuilds an unchanged generation if its database is
+missing. BB revision identity covers every verified thread file so changing
+only a retained output or attachment can produce a separate search result.
+Native replay can retain an independent source identity for each captured
+revision. The archive CLI groups the identities under the enrolled source
+filter and retrieves the verified payload for the selected revision.
+Scheduled selectors can require repository verification receipts produced
+only after checkpoint readback. Legacy backfill can be selected by pinned,
+independently verified snapshot IDs. Archive search accepts workspace and date filters. Optional
+readback eviction removes each unpacked restic snapshot after its inputs
+are imported into the derived search workspace. The archive can still
+retrieve a matching payload directly from restic.

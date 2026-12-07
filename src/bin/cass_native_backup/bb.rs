@@ -157,9 +157,21 @@ pub(super) fn import(
             .context("BB thread missing parent directory")?;
         let event_path = dir.join("events.json");
         let transcript_path = dir.join("transcript.md");
-        let revision = files
-            .get(&event_path)
-            .context("BB capture missing verified events")?;
+        ensure!(
+            files.contains_key(&event_path),
+            "BB capture missing verified events"
+        );
+        let mut digest = Sha256::new();
+        for (path, checksum) in files.range(dir.to_path_buf()..) {
+            if !path.starts_with(dir) {
+                break;
+            }
+            let relative = path.strip_prefix(dir)?.as_os_str().as_encoded_bytes();
+            digest.update((relative.len() as u64).to_be_bytes());
+            digest.update(relative);
+            digest.update(checksum.as_bytes());
+        }
+        let revision = hex::encode(digest.finalize());
         ensure!(
             files.contains_key(&transcript_path),
             "BB capture missing verified transcript"

@@ -2,8 +2,9 @@
 
 Status: active. Combined staged capture, follow-up Drive readback, the
 3,706-identity search replay, generation retention, and staged alert relay
-acceptance are verified. Recurring production operation, comprehensive
-source coverage, and complete Codex payload parity remain open.
+acceptance are verified in staging. Search replay now supports verification
+receipts and versioned native inputs. The production daily workflow and
+comprehensive source coverage remain open.
 
 [Vision and scope](../vision/centralized-session-archive.md)
 
@@ -120,9 +121,19 @@ capture manifest.
   across 2,828 threads. Compare user and assistant message text. All
   projected messages matched on text. Some tool and ancillary fields
   require additional conversion or differ in direct comparisons.
-- [ ] Prove full Codex payload fidelity or export the additional projected
-  data into conversation folders. Keep the captured projection and journal
-  until this is resolved.
+- [x] Export the Codex projection into conversation folders. Verify all 497,564
+  item rows, 16,918 turn rows, and 2,828 checkpoint rows against the captured
+  database and journal. Verify that a repeat capture of the exported folders
+  emits only the manifest. Read back the 5,656 files from the permanent
+  repository and verify their digests. Preserve the original capture for
+  provenance.
+- [x] Add an incremental Codex projection mode to native capture. Verify
+  initial folder generation, an unchanged manifest-only repeat and a new
+  revision against real captured Codex rows in staging.
+- [ ] Exercise the Codex projection policy in the full scheduled multi-source
+  production profile.
+- [x] Run the staged index publisher under a systemd timer. Verify that an
+  unchanged set of snapshots exits successfully without rebuilding.
 
 ## Remaining qualification
 
@@ -140,3 +151,54 @@ capture manifest.
   source freshness and delivery from the production monitor.
 
 [Current architecture](../architecture/session-archive.md)
+
+## Adversarial review follow-up
+
+- [x] Reject a snapshot with a missing or changed manifest-listed payload.
+  Staging rejected a real restic exclusion and a same-length payload change,
+  retained the previous checkpoint, and captured the correct bytes on retry.
+- [x] Distinguish required source folders becoming unavailable from valid
+  deletion of the last session. Reject absent required directories while
+  accepting an empty enrolled directory. Verify BB attachment byte changes,
+  disappearance, and return independently of database metadata.
+- [x] Copy the Goose and BB daily-path SQLite file sets before opening them.
+  Staging exported 220 real Goose conversations with committed WAL frames
+  and did not create a shared-memory file in the source directory.
+- [ ] Qualify copying for the optional BB API exporter's SQLite inventory.
+  The daily BB exporter uses the copied-file path.
+- [x] Retry explicit SMTP rejection and route outer probe timeouts to the
+  failure notification path. Persist failed backup attempts independently of
+  snapshot age. A disposable Backrest timer caught a source failure and
+  recovered on its next run. SMTP rejection and timeout checks used
+  injected failures without sending email.
+- [x] Rebuild a missing published index on an unchanged timer run. The
+  next replay skipped rebuilding the recovered index. Verify workspace and
+  date filtering against the actual staged index.
+- [x] Key BB search revisions on all verified thread files. In the
+  disposable VM, rebuild the importer, index two captures with identical
+  events and different retained output, and find both outputs at their
+  corresponding source paths.
+- [x] Implement opt-in replay identities for native rewrites. In a real
+  staging restic repository, find both versions through the enrolled source
+  filter and open each version's verified Goose transcript. Search for a
+  distinct final message in each of three real Codex rollout revisions and
+  open its original retained bytes.
+- [x] Add optional per-snapshot readback eviction. Rebuild a 220-conversation
+  index, search for a captured message, and open the verified transcript
+  directly from restic after eviction.
+- [x] Measure the mirror and replay footprint across three revisions of a
+  127 MB Codex rollout. The sampled peak was 512 MB and the retained native
+  mirror was 382 MB. The unpacked readback cache ended empty.
+- [ ] Measure the full versioned corpus on the intended index volume with
+  overlapping generations before enabling recurring production search.
+- [x] Publish repository-backed verification receipts after capture readback.
+  Verify that an excluded payload produces no receipt, leaves the prior
+  index published, and that the corrected retry appears in the next index.
+- [x] Add a dedicated archive-exporter CI job and regression tests for
+  verification receipt admission and incremental Codex folders. The checks
+  pass locally and in the disposable VM.
+- [ ] Resolve the platform runtime boundary for first-party Python archive
+  tooling and verify the new job in GitHub CI.
+- [ ] Run two scheduled captures with scoped Mac, BB and Gas City access to the
+  permanent Drive repository. Verify failure, catch-up, retention, and
+  delivery to the intended inbox.

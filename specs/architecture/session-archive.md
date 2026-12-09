@@ -4,13 +4,12 @@
 
 The archive keeps conversation history for external search and reading. Source
 integrations read BB and native agent stores. The verified baseline is stored
-as encrypted restic snapshots on Google Drive. The candidate's Backrest hooks
+as encrypted restic snapshots on Google Drive. The released Backrest hooks
 prepare captures and advance the collection checkpoint after checking the
 snapshot receipt and manifests. Daily scheduling was exercised on sample
-profiles. Two combined captures passed in disposable staging. The production daily workflow remains open.
+profiles. Two combined captures passed in disposable staging. Backrest now schedules the production plan daily on its last-run clock.
 
-The home-lab feature worktree implements BB history projection, native file and
-SQLite capture, and scheduling hooks in its `backup/exporters/` directory. CASS
+The [home-lab exporters](https://github.com/csells/home-lab-registry/tree/70d8dcc45b3c01db716a160d99d85938a4f9b0fa/backup/exporters) implement BB history projection, native file and SQLite capture, and scheduling hooks. The controller has that release installed. The production plan uses a separate restricted source identity for each of the three profiles. An independent hourly timer checks freshness and source completeness. A real failed run triggered an email confirmed in the designated inbox. A manual dispatch of the same production plan then passed Drive readback and published a verification receipt. The independent probe returned healthy for all three sources. CASS
 implements raw mirror capture and verified readback in
 [src/raw_mirror/store.rs](../../src/raw_mirror/store.rs) and the
 [archive CLI](../../src/bin/cass-native-backup.rs). BB exports already contain
@@ -50,8 +49,7 @@ when the workspace is too full. It skips that check on unchanged input.
 A staged systemd timer verified a successful unchanged run.
 Staging measured 24 GiB of readback cache and 17 GiB for one index. Size the
 production index volume for the shared cache and three overlapping indexes,
-plus scratch space and growth. Production scheduling and monitor activation
-remain open.
+plus scratch space and growth. The full versioned search replay still needs that capacity.
 
 ## External search
 
@@ -71,18 +69,17 @@ coverage and lifecycle checks are tracked in the
 
 ## Provider coverage
 
-The initial profiles cover the observed Mac and production Gas City stores.
-Counts below describe the verified staged index. The capture manifests describe
-the broader file inventory, including native sidecars and support files.
+Two manual Drive supplements extended the verified baseline on December 7. Readback matched the exact file set and capture-time SHA-256 for all 26,733 files. The private ordinary-file copy supports text search. The 3,706-identity staged CASS replay covers the earlier snapshot set. The released selector accepted both exact snapshot IDs and their archive roots. Full replay and search verification for the supplements remain open.
 
-| Source | Observed coverage |
+| Source | Verified capture and coverage limits |
 | --- | --- |
-| BB | Current server history and three historical copies. Events, readable transcripts, retained outputs and attachments. |
-| Mac Codex | Current and archived rollout trees, history and index files, and SQLite support files. CASS indexed 2,381 conversations. A separate staged check indexed a compressed copy of a real rollout. |
-| Mac Claude Code | Project session trees and history files. CASS indexed 229 conversations. |
-| Mac Pi | The BB Pi bridge contained four sessions. The default standalone session tree was absent. |
-| Mac VS Code | Four SQLite stores contained one chat index entry. The matching native empty-window session file had zero requests and was preserved byte for byte on Drive. No searchable conversation was present in that file. |
-| Production Gas City | Goose yielded 220 searchable conversations from the verified file exports. City events and usage are captured as native files. The worker recorder had zero calls or events at the original check, and the current scan found no separate Pi session tree or transcript file under the checked city and supervisor metadata paths. |
+| BB | 410 threads in the main database and 8 distinct threads in another local BB database. A 342-thread historical copy overlaps the main set. The three older upgrade copies preserve 435 thread versions. The latest three exports reported zero missing attachment references. |
+| Codex and Claude Code | The supplements include non-default profiles, rollouts, retained CLI output and historical copies. The earlier full replay indexed 2,397 Codex records against 3,366 distinct archived rollout IDs. All 2,397 indexed IDs matched the archive. The other 969 IDs have 970 retained versions containing session metadata and settings events. Of those versions, 959 also contain compaction records. None contains a user or assistant message event. |
+| Pi and Spork | The two BB Pi bridge directories held 12 distinct native session IDs. Across bridges, qualification profiles and retained runs, 37 files had 36 distinct Pi header IDs. The original bytes preserve one unparseable line. Spork has a native role/message file, a rollback copy and a BB thread. |
+| Goose and Gas City | The production Goose baseline has 220 sessions. The supplements include model request logs, worker Q&A, city activity and separately attributed historical Goose copies. All 158 persisted city session IDs returned empty raw and structured message arrays and a transcript-unavailable diagnostic. The worker recorder had zero calls and zero events. |
+| Other providers | The inspected Docker Agent store had zero sessions and session items. The verified VS Code chat had zero requests. The owner excluded Warp’s local conversation store from ongoing collection and alerts. |
+
+Conversation counts, search records, runtime streams and source copies use different identities. Retain the observed capture path and source identity even when two copies have identical bytes. A local historical copy alone cannot establish where the agent executed.
 
 CASS and Gas City use different discovery rules. Gas City release 1.5.0 checks
 session identifiers for providers including Pi, Amp, and Copilot and can fall
@@ -107,14 +104,13 @@ from the verified database and journal. Every exported projection row matched
 the captured SQLite values in staging. Drive readback verified all 5,656
 exported files. CASS continues to index the native
 rollouts. The native capture policy can now export changed Codex projection
-folders and reuse the prior digest inventory on unchanged input. Production
-scheduling of that policy remains open. The archive retains the
+folders and reuse the prior digest inventory on unchanged input. The production daily profile includes this policy. The archive retains the
 projection and journal with the native rollout files. A dedicated encrypted
 restic repository on Google Drive holds the verified Mac, BB and Gas City
 baselines and a separate CASS index. A readback verified the captures against
 their manifests. The full-text index is queried in a private CASS workspace and
 each transcript or attachment opened from the archive is checked against its
-capture digest. The production daily schedule remains pending. Staging verified the repeat
+capture digest. Production has a daily keep-all plan. Staging verified the repeat
 checkpoint and overdue-plan dispatch using Backrest's last-run clock.
 
 ## Checkpoint and notification failure handling
@@ -141,3 +137,73 @@ independently verified snapshot IDs. Archive search accepts workspace and date f
 readback eviction removes each unpacked restic snapshot after its inputs
 are imported into the derived search workspace. The archive can still
 retrieve a matching payload directly from restic.
+
+
+## Cumulative folder index in staging
+
+The verified file collection groups captured bytes by machine, provider, date
+and source ID. The catalog separates current files from prior non-prefix
+revisions. A search index is disposable. Dashboard folder search reads the
+retained files directly, including tool output and earlier revisions.
+
+The archive importer checks the pinned catalog and each selected digest.
+It imports readable projections, prompts, titles and retained streams. It
+also indexes text files for IDs with no projection. It records raw material
+under the archive role. The native connectors separately supply parsed
+messages from supported files. Search results can be mapped back from a
+bounded native mirror to the exact original version on disk.
+
+A complete staging import covered all 5,181 source IDs. Independent lexical
+probes opened a historical-only Goose transcript, a removed BB passage and a
+Claude Code prompt. Searches also opened real Pi, Claude Code and Codex
+streams that the first reader combination missed. Canonical ID coverage
+counts metadata records and partial histories. It does not establish the
+availability of turns the source had already lost.
+
+### Raw mirror admission and source fidelity
+
+The standalone capture command on the staging release passed digest and size
+readback for an actual 35,330,844-byte native conversation, its 5,708,664-byte
+Zstandard encoding and an independently supplied BB attachment. A one-byte
+mirror budget and an unsatisfiable free-space floor each paused capture before
+admission. The source index can still succeed when capture pauses. Both the
+database and journal probes on a private copy of an archived SQLite store
+returned a busy/recovery diagnostic. The collector therefore uses its coordinated
+file-set exporter for live databases and imports verified files for search.
+Compressed bytes and attachments remain independently captured objects.
+
+Gas City v1.5.0 resolves provider session IDs and working directories through
+its transcript readers. Auggie and Grok ACP depend on configured capture paths.
+ZCode reads OpenCode-format per-turn exports and supports a configurable export
+directory. CASS inventories connector-discovered files before parsing and applies
+its configured exclusions, active-writer checks and provider-specific capture
+rules. Neither discovery mechanism supplies absent provider output. Enrolled
+file selectors and consistent database exporters cover additional sources,
+including BB attachments and independent worker records.
+[Gas City transcript discovery](https://github.com/gastownhall/gascity/blob/v1.5.0/internal/worker/transcript/discovery.go) · [CASS capture hooks](../../src/indexer/mod.rs)
+
+The staged CASS binary reported 35 connectors. The Gas City comparison used
+its v1.5.0 session readers and the live production city configuration.
+
+| Discovery surface | Providers or source types | Archive treatment |
+| --- | --- | --- |
+| Both tools have readers | Claude Code, Codex, Gemini, Cursor, Pi, GitHub Copilot, Kiro, Kimi, Antigravity, OpenCode, ZCode, Amp, Grok | Compare native files, retained copies and configured transcript roots. Gas City requires configured capture paths for Amp and Grok. Pi and Copilot have multiple CASS connector variants. |
+| Additional Gas City readers | Auggie ACP and MiMo Code | Check configured ACP captures and MiMo’s OpenCode-format export directory. The production account had no matching default exports. |
+| Additional CASS connectors | Clawdbot, Vibe, Cline, Aider, ChatGPT, Oh My Pi, Factory, OpenClaw, Continue, Prime Agent, Muse, OpenHands, Qwen, Devin, Grok Bot, Codebuff, Goose, Crush, Hermes, Shelley | Discover profile-specific sources and preserve native or database-backed observations. Goose has an independently verified database exporter. A connector in the binary does not establish local use. |
+| Sources handled independently | BB transcripts, BB attachments, Spork, worker recorder, nested subagents, provider streams and copies | Collect under their own source scopes. Preserve original bytes and record provenance. Search text projections and open retained binary attachments from the file browser. |
+
+The staged source profiles checked fourteen Gas City directories on each
+enrolled account and compared the city's declared observation paths with
+enrolled roots. The operator workstation yielded native Claude Code and Codex
+files. The production worker account had no matching files at these defaults.
+Its verified Goose database and city records have independent selectors.
+
+
+### Transcript dates and publication limits
+
+The candidate collection uses the UTC date of provider creation or the
+timestamped transcript root. Partial records without start evidence remain
+searchable under `unknown-start`. A later backfill can relocate the complete
+retained session and its revisions. The permanent-volume qualification reached
+both its 2.5 GiB RAM and swap limits before publishing the changed generation.
+Independent readback of that successor remains unverified.

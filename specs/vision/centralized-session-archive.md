@@ -17,3 +17,22 @@ The archive is a directory tree of session files, organized by machine and agent
 The home-lab deployment uses Backrest for scheduling and restic for encrypted storage in Google Drive. Search runs on an authorized client with a local index. An authorized client can load the saved index and fetch the transcript, output, or attachment selected by a search result into the archive workspace. CASS remains useful with other storage and scheduling arrangements.
 
 [Implementation plan](../plans/centralized-session-archive.md)
+
+
+## Durable session identity and daily capture
+
+A user can open one session by machine, agent, date and ID in a tree of
+ordinary files and read every turn that was captured, even after the source
+disappears. Daily collection appends new observations across missed runs. If a
+source rewrites or truncates a transcript, retain its earlier exact bytes in
+the same session folder. The dashboard inherits home-lab SSO and decryption
+happens on the controller. Browsing does not require the user to know a backup
+date or enter a repository password. Search indexes can be rebuilt from the
+retained archive. Coverage reports distinguish observed loss from unknowable
+activity between daily runs.
+
+Search keeps source identity even for a partial record with no supported
+conversation parser. Surviving prompts, provider streams and earlier revisions
+remain searchable under their recorded machine and agent. A result opens the
+retained bytes. Metadata-only evidence is identified as such. The archive
+continues collecting when its disposable search index needs rebuilding.

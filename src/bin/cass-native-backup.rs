@@ -3,6 +3,8 @@ use std::path::PathBuf;
 
 #[path = "cass_native_backup/bb.rs"]
 mod bb;
+#[path = "cass_native_backup/session_text.rs"]
+mod session_text;
 
 use anyhow::{Result, ensure};
 use clap::{Parser, Subcommand};
@@ -22,6 +24,12 @@ struct Args {
 
 #[derive(Subcommand)]
 enum Command {
+    /// Add verified readable session members and earlier revisions to a CASS index.
+    ImportSessionText {
+        #[arg(long)]
+        catalog_sha256: String,
+        generation: PathBuf,
+    },
     /// Index readable BB history from a verified archive without contacting BB.
     ImportBb {
         #[arg(long)]
@@ -54,6 +62,12 @@ enum Command {
 fn main() -> Result<()> {
     let args = Args::parse();
     match args.command {
+        Command::ImportSessionText {
+            catalog_sha256,
+            generation,
+        } => {
+            session_text::import(&args.data_dir, &generation, &catalog_sha256)?;
+        }
         Command::ImportBb {
             source_id,
             source_host,

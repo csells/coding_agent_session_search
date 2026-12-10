@@ -2,4 +2,4 @@
 
 ## Active
 
-- [Centralized agent session capture, backup and search](centralized-session-archive.md) records the verified backfill, scheduled Drive captures and two searchable generations. The T3 historical backfill passed Drive readback. Four-source daily capture, recurring production indexing, and discovery of new transcript sources remain active.
+- [Centralized agent session capture, backup and search](centralized-session-archive.md) records the verified backfill and scheduled three-source Drive captures. Staged Recoll search and pinned reads passed across four machine folders. Full source admission, recurring permanent search and four-source capture remain active.

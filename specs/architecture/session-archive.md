@@ -49,9 +49,19 @@ when the workspace is too full. It skips that check on unchanged input.
 A staged systemd timer verified a successful unchanged run.
 Staging measured 24 GiB of readback cache and 17 GiB for one index. Size the
 production index volume for the shared cache and three overlapping indexes,
-plus scratch space and growth. The full versioned search replay still needs that capacity.
+plus scratch space and growth. The later CASS volume trial verified this two-generation configuration.
 
-## External search
+## Dashboard and skill search
+
+The staged registry dashboard and project search skill use Recoll and Xapian.
+The registry receipt importer verifies source member hashes and selects the
+latest retained transcript members. Recoll indexes those members with stored
+document text disabled. The locator catalog keeps earlier snapshot, member
+and digest references for full reads through the authorized restic reader.
+A four-machine staging readback verified this design. The active plan tracks
+the unclassified inputs and the permanent refresh job.
+
+## Optional CASS archive search
 
 The [BB reader](../../src/bin/cass_native_backup/bb.rs) indexes verified BB
 events and retained outputs in CASS. The home-lab index job reads retained
@@ -216,7 +226,7 @@ production worker host. The fourth source, T3, has a verified historical Drive
 backfill and a staged daily collector. CASS admitted all 21 T3 and native
 source IDs from the backfill. Content searches opened all seven full T3
 message files and matched their bytes. The later cumulative folder catalog
-contains 5,241 source IDs. Full two-generation index verification used an
+contained 5,241 source IDs. A later verified catalog added 44 BB-linked native transcripts, reaching 5,285 source IDs. Full two-generation index verification used an
 earlier 5,181-ID catalog. The production search timer still needs to advance
 from a natural Drive receipt.
 
@@ -224,3 +234,5 @@ The verification report distinguishes retained streams, prompt-only histories,
 missing turns and separately owned staging guests. The folder browser opens
 the transcript tree and supports scoped search. Search results resolve to
 retained files. Complete historical fleet coverage has no known denominator.
+
+For one naturally changing BB thread, two consecutive daily Drive receipts supplied 116,544 and 124,351 bytes. Staged CASS search returned both generations and the opened files matched both source digests. Automatic full-volume publication is still unverified.

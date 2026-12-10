@@ -3,7 +3,7 @@
 Status: active, reconciled 2026-12-09 on the centralized archive branch.
 The manual capture and the December 8 and 9 scheduled production captures
 passed Drive manifest and receipt readback for all three sources. Full staging
-search covers the 5,181 retained IDs. Both permanent-volume generations passed search and independent offline readback.
+search covered an earlier 5,181-ID catalog. The newer cumulative folder catalog contains 5,241 source IDs. Both permanent-volume generations passed search and independent offline readback.
 
 [Vision and scope](../vision/centralized-session-archive.md)
 
@@ -321,3 +321,26 @@ matched the source observation. Temporary credentials and transport were
 removed. The allocator released the indexing worker and the dashboard remained
 on its review lease. The second natural capture passed its independent Drive
 check. Verification of the first provider-recorded worker turns remains open.
+
+## Fleet conversation coverage
+
+Keep the daily capture and Drive transfer with catch-up. Inventory producers by machine, account and provider, including production workers and non-default profiles. Record explicit exclusions and periods with no independent historical denominator. A successful job or search index cannot certify that every conversation reached it.
+
+- Enroll T3 Code using the active v2 thread store, ordered messages, tool items, runs, provider bindings and native Claude/Codex files. Reconcile source IDs and hashes for the historical backfill and a later exchange through Drive.
+- Record worker invocation, ordered output, termination and interruption at the executing provider. Verify a real tool exchange and an interrupted run independently from the remote archive. Preserve earlier partial answers and identify any surviving provider copies.
+- Keep durable source history until a verified Drive receipt covers its contiguous sequence. Verify that a deleted session and a removed turn survive a missed daily run, a crash and retry. Keep unacknowledged data.
+- Compare every enrolled producer's independently observed starts, events, byte hashes and completion markers against the retained files at a common cutoff. Resolve evidenced mirrors and show complete, partial, missing, excluded and unknown coverage separately. Alert on silent producers, missing ordinals and stale receipts. Compare every BB stream and attachment, including large threads.
+
+### Verified coverage and collection boundaries (December 9)
+
+Production collection covers the operator Mac, the BB server and the production worker host. Enroll the T3 production source as the fourth source. Exclude separately owned staging and trial guests from transcript collection. Report those guests separately using inventory observations. A stopped guest has an unknown transcript count. Staging qualification receipts belong to test evidence. Keep existing retained history forever.
+
+- [x] Backfilled all seven T3 threads and 14 native files. Independent Drive readback matched 738 source rows across 19 scoped tables, including all 39 messages and 213 turn items. The staging CASS index admitted all 21 archive IDs. A content search opened each of the seven full T3 message files. Native and T3 IDs can overlap logically.
+- [x] Exercised the live T3 exporter twice through the review collector and restic. The first run transferred 98 files and the second transferred zero payload files. A persistent, time-limited review timer is configured for daily catch-up. These two dispatches were manual.
+- [x] Verified the shared Pi launcher against a real inference endpoint, with a real tool call and a forcibly interrupted run. The intact stream contained 52 ordered events and the interrupted stream contained two. Both matched their files on Drive. The unsealed run stays partial. This verifies the candidate launcher; historical city records still have gaps.
+- [x] Exercised Claude Code and Codex lifecycle hooks in isolated real clients. Two CLI-side test transcripts were removed before daily collection. Both survived in the retained tree, including a pre-rewrite turn. Repeating the collection emitted zero changed files.
+- [x] Reconciled 449 BB thread streams and 1,318,085 ordered events against a consistent source transaction. Checked 331 attachment associations. The review dashboard opens the T3 files. The separate verification report records coverage at the source cutoff. The current review catalog contains 5,241 source IDs, including mirrors, partials and metadata-only histories.
+- [x] The live registry identified four enrolled producer bindings, three separately owned staging guests and fourteen retired producer records. The running trial had 13 Codex filenames. The other two guests were powered off and their transcript counts are unknown. No transcript contents were collected from those three guests. A pre-transfer test rejected each guest. Checking a real T3-only receipt against the four enrolled bindings correctly flagged the three missing sources and omitted every excluded guest.
+- [ ] Reconcile a new, naturally occurring T3 exchange through the four-source scheduled Drive path. Verify a newly referenced T3 attachment and a new non-default production profile. Bind changes in producer inventory to alerts and the daily production receipt.
+- [ ] Verify retention through compaction, source crash and a missed upload across the actual production CLI, BB and worker launch paths, including remote worker roles outside the shared Pi launcher. Track the last acknowledged source watermark per producer and continuing disk headroom.
+- [ ] Reconcile BB/native links and remaining partial historical sessions, with source-evidenced attribution and explicit unknown start/end intervals. Leave unrecoverable history identified as such. Prove the production search generation advances from a natural Drive receipt.

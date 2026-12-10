@@ -208,3 +208,19 @@ retained session and its revisions. The permanent volume held two searchable gen
 during verification on a 24 GiB worker. Each generation covered 5,181 IDs.
 After detach, independent readback matched both catalog hashes and both
 versions of the changed file. The volume is offline pending production use.
+
+### Producer coverage in the December 9 candidate
+
+The three-source production receipt covers workstation files, BB and the
+production worker host. The fourth source, T3, has a verified historical Drive
+backfill and a staged daily collector. CASS admitted all 21 T3 and native
+source IDs from the backfill. Content searches opened all seven full T3
+message files and matched their bytes. The later cumulative folder catalog
+contains 5,241 source IDs. Full two-generation index verification used an
+earlier 5,181-ID catalog. The production search timer still needs to advance
+from a natural Drive receipt.
+
+The verification report distinguishes retained streams, prompt-only histories,
+missing turns and separately owned staging guests. The folder browser opens
+the transcript tree and supports scoped search. Search results resolve to
+retained files. Complete historical fleet coverage has no known denominator.

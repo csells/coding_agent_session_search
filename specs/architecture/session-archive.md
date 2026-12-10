@@ -7,7 +7,7 @@ integrations read BB and native agent stores. The verified baseline is stored
 as encrypted restic snapshots on Google Drive. The released Backrest hooks
 prepare captures and advance the collection checkpoint after checking the
 snapshot receipt and manifests. Daily scheduling was exercised on sample
-profiles. Two combined captures passed in disposable staging. Backrest now schedules the production plan daily on its last-run clock.
+profiles. Two combined captures passed in disposable staging. Backrest schedules the production plan daily on its last-run clock. The December 8 and 9 journal entries matched their scheduled starts, and the capture receipt and all three source manifest hashes matched on Drive for each run.
 
 The [home-lab exporters](https://github.com/csells/home-lab-registry/tree/70d8dcc45b3c01db716a160d99d85938a4f9b0fa/backup/exporters) implement BB history projection, native file and SQLite capture, and scheduling hooks. The controller has that release installed. The production plan uses a separate restricted source identity for each of the three profiles. An independent hourly timer checks freshness and source completeness. A real failed run triggered an email confirmed in the designated inbox. A manual dispatch of the same production plan then passed Drive readback and published a verification receipt. The independent probe returned healthy for all three sources. CASS
 implements raw mirror capture and verified readback in
@@ -204,6 +204,7 @@ Its verified Goose database and city records have independent selectors.
 The candidate collection uses the UTC date of provider creation or the
 timestamped transcript root. Partial records without start evidence remain
 searchable under `unknown-start`. A later backfill can relocate the complete
-retained session and its revisions. The permanent-volume qualification reached
-both its 2.5 GiB RAM and swap limits before publishing the changed generation.
-Independent readback of that successor remains unverified.
+retained session and its revisions. The permanent volume held two searchable generations and capture scratch
+during verification on a 24 GiB worker. Each generation covered 5,181 IDs.
+After detach, independent readback matched both catalog hashes and both
+versions of the changed file. The volume is offline pending production use.

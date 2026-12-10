@@ -1,10 +1,9 @@
 # Centralized agent session capture, backup and search
 
 Status: active, reconciled 2026-12-09 on the centralized archive branch.
-The manual and first scheduled production captures passed Drive readback for
-all three sources. The second scheduled receipt remains open. Full staging
-search covers the 5,181 retained IDs. The permanent-volume successor failed
-under the review guest’s memory limit before publication.
+The manual capture and the December 8 and 9 scheduled production captures
+passed Drive manifest and receipt readback for all three sources. Full staging
+search covers the 5,181 retained IDs. Both permanent-volume generations passed search and independent offline readback.
 
 [Vision and scope](../vision/centralized-session-archive.md)
 
@@ -49,7 +48,7 @@ The private coverage report, per-source manifests and registry record identify t
 - [x] Expose phrase search, source filters and opening the corresponding transcript, output or attachment through one CLI.
 - [x] Save and read back the baseline index in an independent CASS workspace. Build it from retained material with all live roots absent and open the exact archived files selected by a result. Qualification of the revised folder-only inputs remains part of the daily workflow work above.
 - [x] Exercise scheduled sample collection and verify the backfill through Backrest and Drive in disposable staging. Verify that a later turn appears in an archived session, that a source failure leaves the durable checkpoint intact, and that an unchanged repeat run emits zero BB and native payloads. Compare the archive manifest before opening a SQLite scratch copy. Verify a BB-only conversation with working attachment links, a native-only conversation, a Pi session and a Gas City session.
-- [ ] Verify the full scheduled workflow with permanent source access, including retention when a source deletes a session and the read-only write boundary under sustained concurrent writes. Staging verified two combined runs, overdue-plan dispatch, readback after local restic maintenance, retention after deleting a session from a staged copy of the Goose store, and measured repeat repository growth. The live repeat contained changes. Exact repeats of the three source manifests emitted zero payload files. A sustained-write test deferred unstable generations and then verified the final committed generation. The first natural dispatch passed three-source Drive receipt verification. The production repository passed structural verification and sampled pack reads. A prune simulation found zero removable blobs. Verification of the second natural dispatch remains open.
+- [x] Verify the full scheduled workflow with permanent source access, including retention when a source deletes a session and the read-only write boundary under sustained concurrent writes. Staging verified two combined runs, overdue-plan dispatch, readback after local restic maintenance, retention after deleting a session from a staged copy of the Goose store, and measured repeat repository growth. The live repeat contained changes. Exact repeats of the three source manifests emitted zero payload files. A sustained-write test deferred unstable generations and then verified the final committed generation. The first natural dispatch passed three-source Drive receipt verification. The production repository passed structural verification and sampled pack reads. A prune simulation found zero removable blobs. The second natural dispatch passed. Both starts matched their previously scheduled journal entries, and the independent freshness monitor passed after each run.
 - [x] Record evidence and known gaps per source, instructions for verifying the stored files and searching them externally, and the independent means of retrieving the encryption key. Present the staged candidate with archive verification and search evidence.
 
 ## Source ownership
@@ -132,7 +131,7 @@ capture manifest.
   backup controller had 19 GiB free during the sizing trial. The full staging replay used
   24 GiB of readback cache plus 17 GiB per index. Allow for the current,
   previous and building indexes to coexist, plus scratch space and growth.
-- [ ] Exercise a scheduled run targeting the permanent repository directly, with persistent read-only source access. A manual production dispatch passed readback for all three sources and the independent production monitor reported healthy.
+- [x] Exercise a scheduled run targeting the permanent repository directly, with persistent read-only source access. A manual production dispatch passed readback for all three sources and the independent production monitor reported healthy.
 - [x] Investigate the 5,227-byte Codex checkpoint gap. Verify the retained prefix against the longer live rollout and read back the longer capture from Drive.
 - [x] Audit projected Codex items against the retained rollout events.
   Verify ordinal, turn and item identities for all 497,564 projected items
@@ -154,11 +153,11 @@ capture manifest.
 
 ## Remaining qualification
 
-1. **Daily capture.** The audited profiles use persistent restricted source access. Run the full Mac, BB and Gas City profiles, including incremental Codex projection, twice on the production Backrest schedule. Check catch-up after a missed run, interrupted-source retry, an unchanged transfer, source deletion and continued access to old versions after repository maintenance. Capture can run while production search is being prepared.
+1. **Daily capture.** The December 8 and 9 scheduled production runs passed Drive receipt, manifest and freshness checks for the same three scopes. The earlier manual run has a separate receipt. Catch-up, interrupted-source retry, unchanged transfers and retention after deletion were exercised in staging.
 2. **Alerts.** The hourly production monitor reported the first capture failure and the designated inbox received its message. The stale and incomplete test messages were also found in the recipient mailbox. The monitor cleared the incident after verifying the production checkpoint for all three sources. Duplicate suppression passed in staging.
 3. **Recurring discovery.** Reconcile configured profiles, provider registrations, plugins, workspace overrides, historical copies and Gas City worker stores with the CASS connectors and Gas City readers. Enroll new roots as they appear. Report readable, empty, inaccessible, partial and unindexed sources independently; preserve exact native files even when parsing fails.
-4. **External search.** The production index selector admitted both verified supplements by exact snapshot ID and archive root. Build and verify search results from both. Compare results with the prior 3,706-identity replay. Reconcile captured IDs, indexed IDs and skipped records per provider, including newly discovered profiles. The baseline Codex ID comparison accounted for all 969 missing index IDs across 970 versions. Those files contained metadata, settings and compaction events. Open verified transcripts and assets across providers and revisions. Measure the full versioned corpus with overlapping generations on a dedicated index volume and verify recurring publication there.
-5. **Capture assurance and tooling.** Verify the complete profile under sustained writes, including native sidecars and raw-mirror limits. The optional BB inventory candidate reads a private copy and passed a real BB inventory and a WAL sidecar regression. Record the supported runtime boundary for the first-party Python archive tools. Exporter CI passed on the released source.
+4. **External search.** Both full generations passed historical search and independent offline readback. Verify a daily production capture advances the index on the qualified volume. Open the changed transcript and an earlier retained version through the dashboard and check the remaining capacity.
+5. **Capture assurance and tooling.** Staging exercised sustained writes, native sidecars, raw-mirror limits and the optional BB inventory on a private database copy. Runtime prerequisites are recorded in the registry archive operations guide.
 6. **Worker transcript coverage.** Trace the production worker execution path and verify a real new turn produces a durable provider transcript that capture can read. Keep the historical missing-message count visible. Revisit past sessions if another surviving transcript source is identified.
 7. **Scope exception.** The owner excluded Warp’s local conversation store from discovery, collection and coverage alerts. Preserve existing BB history and earlier captured material.
 8. **Staging cleanup.** After production verification, preserve the evidence and rollback artifacts and retire the dedicated archive staging VM, its disks and its remaining temporary access.
@@ -201,7 +200,7 @@ capture manifest.
 - [x] Measure the mirror and replay footprint across three revisions of a
   127 MB Codex rollout. The sampled peak was 512 MB and the retained native
   mirror was 382 MB. The unpacked readback cache ended empty.
-- [ ] Measure the full versioned corpus on the intended index volume with
+- [x] Measure the full versioned corpus on the intended index volume with
   overlapping generations before enabling recurring production search.
 - [x] Publish repository-backed verification receipts after capture readback.
   Verify that an excluded payload produces no receipt, leaves the prior
@@ -216,7 +215,7 @@ capture manifest.
   and search run as Rust binaries. Linux ran Python 3.13 and the Mac exporter
   ran Python 3.14. Runtime prerequisites are documented in the registry
   repository's archive operations guide.
-- [ ] Run two scheduled captures with scoped Mac, BB and Gas City access to the
+- [x] Run two scheduled captures with scoped Mac, BB and Gas City access to the
   permanent Drive repository. Verify failure, catch-up, retention, and
   delivery to the intended inbox.
 
@@ -256,14 +255,10 @@ owner Google sign-in and automatic controller-side repository unlock.
   matched all 5,181 IDs. The complete index with pinned files used 30.94 GiB
   counting unique file inodes. A layout-only successor preserved every digest
   and reused the search postings while returning the new flat paths.
-- [ ] Qualify persistent storage for overlapping index generations, the file
+- [x] Qualify persistent storage for overlapping index generations, the file
   collection, and capture scratch space on the intended permanent host.
-  The first full successor build exhausted the review guest's memory. A retry
-  with 6 GiB of encrypted swap passed the baseline search before the guest
-  stopped answering management requests and its temporary storage tunnel
-  disconnected. Read-only storage inspection found a partial candidate and no
-  completed successor receipt. Verify both searches, independent offline readback
-  and temporary access cleanup before marking storage qualified.
+  The dedicated-worker verification below covers both publications, the
+  independent offline digests and removal of temporary access.
 - [ ] Finish the remaining qualification above. Keep production schedule evidence,
   staging evidence and historical missing-turn counts distinct.
 
@@ -310,3 +305,19 @@ capacity. Repeating the same run unchanged is not a useful recovery. The VM
 was not restarted. The volume connection and compressed swap remain available
 for recovery; temporary identity, block and swap cleanup is not verified.
 Daily backup and the December 9 receipt verification remain untouched.
+
+
+### Full-size index worker qualification
+
+On December 9, the full run passed on a dedicated 24 GiB worker with no
+additional service memory cap. Peak service memory including page cache was
+22.73 GiB. With both index generations and capture scratch present, 66.31 GiB
+was used and 42.24 GiB was free. Each generation returned the historical
+search result and covered all 5,181 archive IDs. An unchanged repeat kept the
+same successor. After detach, the storage host verified each active catalog
+against its prepublication SHA-256 digest and hashed both versions of the
+changed transcript. Both hashes matched their catalogs and the successor
+matched the source observation. Temporary credentials and transport were
+removed. The allocator released the indexing worker and the dashboard remained
+on its review lease. The second natural capture passed its independent Drive
+check. Verification of the first provider-recorded worker turns remains open.

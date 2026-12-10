@@ -53,13 +53,17 @@ plus scratch space and growth. The later CASS volume trial verified this two-gen
 
 ## Dashboard and skill search
 
-The staged registry dashboard and project search skill use Recoll and Xapian.
+The production registry dashboard and project search skill share the persistent Recoll and Xapian index.
 The registry receipt importer verifies source member hashes and selects the
 latest retained transcript members. Recoll indexes those members with stored
 document text disabled. The locator catalog keeps earlier snapshot, member
 and digest references for full reads through the authorized restic reader.
-A four-machine staging readback verified this design. The active plan tracks
-the unclassified inputs and the permanent refresh job.
+A four-machine staging readback verified the baseline. Production copied the
+existing index and applied a real daily receipt incrementally. Its sender checks
+every 15 minutes for unapplied verified receipts. After the previous worker
+shut down, production search and exact reads from Drive still passed. The active
+plan tracks unclassified inputs, the next unattended change, crash recovery
+and a clean-machine drill from the verified encrypted checkpoint.
 
 ## Optional CASS archive search
 
@@ -223,7 +227,7 @@ versions of the changed file. The volume is offline pending production use.
 
 The three-source production receipt covers workstation files, BB and the
 production worker host. The fourth source, T3, has a verified historical Drive
-backfill and a staged daily collector. CASS admitted all 21 T3 and native
+backfill. Its staging collector refused the retired T3 binding on December 10. CASS admitted all 21 T3 and native
 source IDs from the backfill. Content searches opened all seven full T3
 message files and matched their bytes. The later cumulative folder catalog
 contained 5,241 source IDs. A later verified catalog added 44 BB-linked native transcripts, reaching 5,285 source IDs. Full two-generation index verification used an

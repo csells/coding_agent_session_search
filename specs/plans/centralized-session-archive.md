@@ -1,11 +1,10 @@
 # Centralized agent session capture, backup and search
 
-Status: active, reconciled 2026-12-10 on the centralized archive branch.
-The December 8 and 9 scheduled three-source captures passed Drive readback.
-The wider staged Recoll index covered 5,037 of 5,285 reference IDs and opened
-files from all four machine folders. Permanent refresh and four-source
-scheduled capture remain open. The earlier CASS volume trial qualified two
-generations against a 5,181-ID catalog.
+Status: active, reconciled 2026-12-10. The production dashboard and project
+skill use the migrated Recoll index. A real daily receipt advanced it to
+14,353 distinct text locations. Pinned Drive reads passed with the old worker
+offline. Historical search coverage, unattended updates on changed receipts,
+recovery and deep-read performance remain open. T3 is a historical source.
 
 [Vision and scope](../vision/centralized-session-archive.md)
 
@@ -352,10 +351,10 @@ Production collection covers the operator Mac, the BB server and the production 
 
 ### Remaining coverage and verification
 
-- [ ] Verify automatic four-source capture on Drive, including a natural new T3 exchange, a referenced attachment and a new non-default profile. The observed T3 store has seven threads, 39 messages, 213 turn items and no attachment. Check inventory drift and freshness alerts on the scheduled path.
+- [ ] Verify scheduled capture against the active source inventory, a referenced attachment and a new non-default profile. A new T3 exchange requires an enrolled successor after retirement. The observed T3 store has seven threads, 39 messages, 213 turn items and no attachment. Check inventory drift and freshness alerts on the scheduled path.
 - [ ] Verify retention through a real provider compaction, interrupted capture and missed upload on the production CLI, BB and executing worker paths. Check each worker role and monitor acknowledged journal positions and source free space. The shared worker launcher passed staging tests. The production worker check found no provider messages or recorder events for 158 known city session IDs.
 - [x] Recorded observed event bounds for each of the 75 remaining Claude provider links. They map to 75 retained BB threads with linked events from August 29 through November 6 UTC. Native transcripts were absent from the inspected files and archive checkpoints. The CLI start and end times remain unknown. Track the 243 prompt-only native identities separately. Reopen historical reconciliation if another source is identified.
-- [ ] Verify that the permanent Recoll index advances automatically from a natural Drive receipt and that search indexes only the latest transcript version while both retained versions still open from Drive. The registry dashboard and project search skill share this index. CASS remains optional.
+- [ ] Verify that the production delivery timer applies its next changed receipt unattended and catches up after downtime. The December 10 receipt and replay passed at cutover. Latest-only search and both historical pins passed readback. The registry dashboard and project search skill share this index. CASS remains optional.
 
 
 ### Historical Recoll verification on December 10
@@ -383,3 +382,29 @@ entries. Five later BB sessions fall outside the tested receipts. The registry
 plan tracks those follow-ups, non-dialogue source classification and permanent
 scheduled operation. The staging result measures membership in the selected
 set. It does not establish complete source coverage.
+
+### Permanent search without a historical rebuild
+
+Move the populated Recoll/Xapian index and its consistent locator, receipt
+checkpoints and configuration from the retiring worker host to a persistent
+production VM on another host. Use the existing writer lock and preserve
+absolute file URLs. Verify hashes, membership, scoped searches and pinned
+Drive reads before switching the dashboard and project skill. Serve at verified
+parity after a real daily receipt advances the migrated index. Track historical
+gaps openly and fill them incrementally after cutover. Keep the old
+reader available until the replacement operates independently. An incompatible
+copy stops migration; rebuilding the corpus is outside the migration plan.
+
+Advance the copied index from each verified daily receipt. Catch up from the
+last committed receipt after downtime, reuse unchanged postings and retry
+unclassified inputs explicitly. Verify a natural update, replay and crash
+recovery. Store encrypted off-host checkpoints and prove a replacement VM
+can resume by applying only later receipts. Use a single authenticated
+stream for full agent reads by pin and measure search and open latency.
+The registry repository owns implementation and acceptance in plan 0011.
+
+On December 10 the production dashboard and project skill moved to the copied index. The destination matched all 14,149 baseline search locations. After the next real daily receipt, both workers served 14,353 locations and identical results across the four machine folders. The production dashboard opened a pinned transcript in a rendered browser, and the production reader verified a newly indexed December 10 transcript against its Drive digest. The registry plan tracks the remaining recovery and coverage checks.
+
+The December 10 scheduled four-source staging run fired at 3 p.m. Pacific and stopped before capture because the registry had retired T3 earlier that day. Independent readback of the preceding manual capture verified all four manifests (25 changed Mac files, 44 BB, four Gwen and zero T3), zero deferrals and zero reported missing attachments. The retained T3 baseline covers seven threads, 39 messages and 213 turn items. A new four-source scheduled receipt would require an active T3 successor. Production continues to capture its three enrolled sources.
+
+The encrypted search checkpoint passed independent readback of all 35,798,159,360 bytes. After the old search guest shut down with its disk retained, the production dashboard and project skill still reached the persistent index and a newly captured transcript passed its digest check.
